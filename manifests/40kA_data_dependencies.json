@@ -1,0 +1,183 @@
+{
+  "project": "DUNE TMS 40 kA magnetic-field mapper",
+  "candidate": "FINITE_V3_CENTRAL_SYMMETRY",
+  "manifest_date": "2026-12-10",
+  "source_project": "/Users/h988h767/CODES/TMS_BFIELD_DEC2026/TMS_MAPPER_DEC09_UPDATED",
+  "reproducibility_status": "V1-V3 construction dependencies inventoried; raw FEM preprocessing not yet fully documented",
+  "files": [
+    {
+      "relative_path": "backups/PRESERVED_40kA_V3_COMPLETE/full_gdml_candidate/B_xyz_T.npy",
+      "size_bytes": 68424176,
+      "sha256": "864c2775fcd32dba3e6ca7161c332cd21ea9e669b5497b58cc6120bc09b2ab1d",
+      "location": "Original local project; not bundled in GitHub"
+    },
+    {
+      "relative_path": "backups/PRESERVED_40kA_V3_COMPLETE/full_gdml_candidate/axes_mm.npz",
+      "size_bytes": 16538,
+      "sha256": "9e27262000d470431de58c2f1d420903179ef4c5bbe3baf82894dd34552cbf0c",
+      "location": "Original local project; not bundled in GitHub"
+    },
+    {
+      "relative_path": "backups/PRESERVED_40kA_V3_COMPLETE/full_gdml_candidate/valid.npy",
+      "size_bytes": 5702132,
+      "sha256": "24c5f5cbc49d7f8af4dbaeac3911c3d401a53395c9c9f6f339335d5de812ff46",
+      "location": "Original local project; not bundled in GitHub"
+    },
+    {
+      "relative_path": "backups/PRESERVED_40kA_V3_COMPLETE/gdml_global_translated_candidate_v1/B_xyz_T.npy",
+      "size_bytes": 68565548,
+      "sha256": "7e095fd6e1bd6ad47248f4e29dd69ad2af46995b60cb801fe82d8b09dba94b7e",
+      "location": "Original local project; not bundled in GitHub"
+    },
+    {
+      "relative_path": "backups/PRESERVED_40kA_V3_COMPLETE/gdml_global_translated_candidate_v1/axes_mm.npz",
+      "size_bytes": 16568,
+      "sha256": "94971d5305f969bd6453676ba196825125f15030618c399f5918bd5ca7d58ea8",
+      "location": "Original local project; not bundled in GitHub"
+    },
+    {
+      "relative_path": "backups/PRESERVED_40kA_V3_COMPLETE/gdml_global_translated_candidate_v1/metadata.json",
+      "size_bytes": 620,
+      "sha256": "5b0e25685124bcca3627636d827fada88007140718f948910b0df2dca25027ce",
+      "location": "Original local project; not bundled in GitHub"
+    },
+    {
+      "relative_path": "backups/PRESERVED_40kA_V3_COMPLETE/gdml_global_translated_candidate_v1/valid.npy",
+      "size_bytes": 5713913,
+      "sha256": "81873fb8172f19c2f26abc13f1fb23f24956d7fc6aae6723f177136aad5a10a4",
+      "location": "Original local project; not bundled in GitHub"
+    },
+    {
+      "relative_path": "backups/PRESERVED_40kA_V3_COMPLETE/metadata.json",
+      "size_bytes": 21787,
+      "sha256": "e68e4ae88caab4923e08a77d69c89b6408ecb6f5223c89e91b942ee8143dcbad",
+      "location": "Original local project; not bundled in GitHub"
+    },
+    {
+      "relative_path": "backups/PRESERVED_40kA_V3_COMPLETE/quarter_source/B_xyz_T.npy",
+      "size_bytes": 17668064,
+      "sha256": "d225c3e4a3ac4623db0d27632831d2e53be7201fa87e3ab9762bf486ec9dea3b",
+      "location": "Original local project; not bundled in GitHub"
+    },
+    {
+      "relative_path": "backups/PRESERVED_40kA_V3_COMPLETE/quarter_source/axes_mm.npz",
+      "size_bytes": 16034,
+      "sha256": "ac909536d7c08c7810c3107054125546a597a75460016a3c2399a48526031a6b",
+      "location": "Original local project; not bundled in GitHub"
+    },
+    {
+      "relative_path": "backups/PRESERVED_40kA_V3_COMPLETE/quarter_source/hit_count.npy",
+      "size_bytes": 1472456,
+      "sha256": "ff0c76eda8229dc766989e0dcb7fa56e4b5c7e36e37cf5f26701da849ef908ee",
+      "location": "Original local project; not bundled in GitHub"
+    },
+    {
+      "relative_path": "backups/PRESERVED_40kA_V3_COMPLETE/quarter_source/valid.npy",
+      "size_bytes": 1472456,
+      "sha256": "d3831084aded36fde93914065a5d8fe5096b57525b4ba350f200364f66a31f90",
+      "location": "Original local project; not bundled in GitHub"
+    },
+    {
+      "relative_path": "backups/PRESERVED_40kA_V3_COMPLETE/validation_unique_fem_v3.json",
+      "size_bytes": 1148,
+      "sha256": "df2774dd83c9b65ec6029937a0b968f8221aba5a8c72e8256a5f3c97e90e87cc",
+      "location": "Original local project; not bundled in GitHub"
+    },
+    {
+      "relative_path": "output/40kA_FINITE_FIELD_CANDIDATE_V1/B_xyz_T.npy",
+      "size_bytes": 68565548,
+      "sha256": "71bb20311f98435c47c3ac14927c4e02e8eefb7d1060e574cdc6ff5716990c24",
+      "location": "Original local project; not bundled in GitHub"
+    },
+    {
+      "relative_path": "output/40kA_FINITE_FIELD_CANDIDATE_V1/Mapper_40kA_100_100_5_FINITE_V1.txt",
+      "size_bytes": 254517770,
+      "sha256": "8f5386b44e4d54f832a3bc2697cff6736e37f59f96760b07b2e5cea8fde2db07",
+      "location": "Original local project; not bundled in GitHub"
+    },
+    {
+      "relative_path": "output/40kA_FINITE_FIELD_CANDIDATE_V1/axes_mm.npz",
+      "size_bytes": 4161,
+      "sha256": "72b3e4ff569e29ed389cb46ef1ba19d74e52a22ff5fa2502d43f0f3b48466d92",
+      "location": "Original local project; not bundled in GitHub"
+    },
+    {
+      "relative_path": "output/40kA_FINITE_FIELD_CANDIDATE_V1/export_metadata.json",
+      "size_bytes": 543,
+      "sha256": "cca9fe16d9fbeb3ba114ad9fe05b877e63b1a5dc6a3d30128b9a8e5ff877956a",
+      "location": "Original local project; not bundled in GitHub"
+    },
+    {
+      "relative_path": "output/40kA_FINITE_FIELD_CANDIDATE_V1/metadata.json",
+      "size_bytes": 1291,
+      "sha256": "a026d3508f5c4cf60bdfa25626ad61a10bb768c7f0a45e6d16a1f34a3617ec75",
+      "location": "Original local project; not bundled in GitHub"
+    },
+    {
+      "relative_path": "output/40kA_FINITE_FIELD_CANDIDATE_V1/provenance.npy",
+      "size_bytes": 5713913,
+      "sha256": "fb5d06957558a619bdfe992c7e84407dbf657096d1b6825beadd9b4517c1b1eb",
+      "location": "Original local project; not bundled in GitHub"
+    },
+    {
+      "relative_path": "output/40kA_FINITE_FIELD_CANDIDATE_V2/B_xyz_T.npy",
+      "size_bytes": 68565548,
+      "sha256": "84c28ef5c07895b151fb5bdace7a26032c24830006d05da6cf9cd9fadb3fa932",
+      "location": "Original local project; not bundled in GitHub"
+    },
+    {
+      "relative_path": "output/40kA_FINITE_FIELD_CANDIDATE_V2/axes_mm.npz",
+      "size_bytes": 4161,
+      "sha256": "72b3e4ff569e29ed389cb46ef1ba19d74e52a22ff5fa2502d43f0f3b48466d92",
+      "location": "Original local project; not bundled in GitHub"
+    },
+    {
+      "relative_path": "output/40kA_FINITE_FIELD_CANDIDATE_V2/metadata.json",
+      "size_bytes": 14879,
+      "sha256": "08c787d4edc7ff6aadd5cfba221e0c3ac2ca2bfce0c8813b9a761ae3a17a62be",
+      "location": "Original local project; not bundled in GitHub"
+    },
+    {
+      "relative_path": "output/40kA_FINITE_FIELD_CANDIDATE_V2/provenance.npy",
+      "size_bytes": 5713913,
+      "sha256": "820474f5817905012eb17aa2595c16d09d48a247881c587db496dcb8f2cbf775",
+      "location": "Original local project; not bundled in GitHub"
+    },
+    {
+      "relative_path": "output/40kA_FINITE_FIELD_CANDIDATE_V3_CENTRAL_SYMMETRY/B_xyz_T.npy",
+      "size_bytes": 68565548,
+      "sha256": "a1ca5bfb6bd0d1ed85180a45c1f9a49fee8f40b9e7988ab887e0666a0c88a34d",
+      "location": "Original local project; not bundled in GitHub"
+    },
+    {
+      "relative_path": "output/40kA_FINITE_FIELD_CANDIDATE_V3_CENTRAL_SYMMETRY/Mapper_40kA_100_100_5_FINITE_V3.txt",
+      "size_bytes": 367818448,
+      "sha256": "0983aaefc53461eb56cd1ea4c0f0dce361718f3ed62981bc65306362319288b3",
+      "location": "Original local project; not bundled in GitHub"
+    },
+    {
+      "relative_path": "output/40kA_FINITE_FIELD_CANDIDATE_V3_CENTRAL_SYMMETRY/axes_mm.npz",
+      "size_bytes": 4161,
+      "sha256": "72b3e4ff569e29ed389cb46ef1ba19d74e52a22ff5fa2502d43f0f3b48466d92",
+      "location": "Original local project; not bundled in GitHub"
+    },
+    {
+      "relative_path": "output/40kA_FINITE_FIELD_CANDIDATE_V3_CENTRAL_SYMMETRY/export_metadata.json",
+      "size_bytes": 560,
+      "sha256": "be076a603ad71406f4c9fbff6fca294ddc4642e4d5e9e3ba1d4667a017996d2d",
+      "location": "Original local project; not bundled in GitHub"
+    },
+    {
+      "relative_path": "output/40kA_FINITE_FIELD_CANDIDATE_V3_CENTRAL_SYMMETRY/metadata.json",
+      "size_bytes": 861,
+      "sha256": "e3638349b4418075f1569661fefe2e1b509422bbeba7eacb49af2e1c11abbcdc",
+      "location": "Original local project; not bundled in GitHub"
+    },
+    {
+      "relative_path": "output/40kA_FINITE_FIELD_CANDIDATE_V3_CENTRAL_SYMMETRY/provenance.npy",
+      "size_bytes": 5713913,
+      "sha256": "3f7edf6f7c295dcf8e3cd3ca4315c03da10c28c81e9aeb2160b53842387d470d",
+      "location": "Original local project; not bundled in GitHub"
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "status": "CUBIC NUMERICAL SPOT CHECK; NOT PHYSICS CERTIFIED",
+  "map": "/Users/h988h767/CODES/TMS_BFIELD_DEC2026/TMS_MAPPER_DEC09_UPDATED/output/40kA_FINITE_FIELD_CANDIDATE_V1",
+  "results": {
+    "original_V3_nodes": {
+      "samples": 1000,
+      "nonfinite": 0,
+      "max_B_T": 2.1921054999671403,
+      "mean_B_T": 1.2926326872674012,
+      "max_node_reproduction_error_T": 0.0
+    },
+    "recovered_steel_nodes": {
+      "samples": 1000,
+      "nonfinite": 0,
+      "max_B_T": 2.217970289239094,
+      "mean_B_T": 1.3221911286015138,
+      "max_node_reproduction_error_T": 0.0
+    },
+    "assumed_zero_nodes": {
+      "samples": 1000,
+      "nonfinite": 0,
+      "max_B_T": 0.0,
+      "mean_B_T": 0.0,
+      "max_node_reproduction_error_T": 0.0
+    },
+    "between_nodes_near_original_steel": {
+      "samples": 1500,
+      "nonfinite": 0,
+      "min_B_T": 0.008388662830882309,
+      "median_B_T": 1.262167957818833,
+      "max_B_T": 2.4225261052083322,
+      "above_3T": 0
+    },
+    "between_nodes_near_recovered_steel": {
+      "samples": 1500,
+      "nonfinite": 0,
+      "min_B_T": 0.043580863881331006,
+      "median_B_T": 0.9803290357396617,
+      "max_B_T": 2.528114266835097,
+      "above_3T": 0
+    }
+  },
+  "limitations": [
+    "Samples are not a full continuous-volume scan.",
+    "Assumed-zero regions are not physically validated.",
+    "Compiled Edep-sim behavior still needs testing."
+  ]
+}

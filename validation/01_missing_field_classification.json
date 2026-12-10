@@ -1,0 +1,43 @@
+{
+  "status": "GEOMETRY CLASSIFICATION ONLY",
+  "input": "/Users/h988h767/CODES/TMS_BFIELD_DEC2026/TMS_MAPPER_DEC09_UPDATED/backups/PRESERVED_40kA_V3_COMPLETE/gdml_global_translated_candidate_v1",
+  "gdml": "/Users/h988h767/CODES/TMS_BFIELD_DEC2026/TMS_MAPPER_DEC09_UPDATED/backups/REFERENCE_CODE_AND_GEOMETRY/realigned_geometry.gdml",
+  "gdml_layers": 80,
+  "gdml_blocks": 320,
+  "inside_steel": {
+    "total": 2302436,
+    "valid": 2169192,
+    "undefined": 133244,
+    "coverage_percent": 94.21291188984189
+  },
+  "outside_steel": {
+    "valid": 71496,
+    "undefined": 3339853
+  },
+  "by_thickness_mm": {
+    "15": {
+      "steel_points": 354756,
+      "valid_inside_steel": 333968,
+      "undefined_inside_steel": 20788,
+      "steel_z_planes": 102
+    },
+    "40": {
+      "steel_points": 612128,
+      "valid_inside_steel": 576776,
+      "undefined_inside_steel": 35352,
+      "steel_z_planes": 176
+    },
+    "80": {
+      "steel_points": 1335552,
+      "valid_inside_steel": 1258448,
+      "undefined_inside_steel": 77104,
+      "steel_z_planes": 384
+    }
+  },
+  "field_modified": false,
+  "limitations": [
+    "Classification samples grid nodes, not arbitrary particle positions.",
+    "Cubic interpolation stencil requirements not yet classified.",
+    "Undefined field recovery not yet implemented."
+  ]
+}
