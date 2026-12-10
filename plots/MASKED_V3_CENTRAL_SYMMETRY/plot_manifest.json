@@ -1,0 +1,42 @@
+{
+  "source_mapper": "/Users/h988h767/CODES/TMS_BFIELD_DEC2026/TMS_MAPPER_DEC09_UPDATED/output/40kA_FINITE_FIELD_CANDIDATE_V3_CENTRAL_SYMMETRY",
+  "source_plotting_reference": "scripts/build_40ka_dualgrid_v1.py :: plot_maps",
+  "plate_number": 51,
+  "z_world_mm": 14880.0,
+  "field_components": [
+    "Bx",
+    "By",
+    "Bz"
+  ],
+  "field_array_modified": false,
+  "gdml_modified": false,
+  "original_support": {
+    "quarter": {
+      "supported_grid_nodes": 838,
+      "estimated_grid_nodes": 50
+    },
+    "full": {
+      "supported_grid_nodes": 3278,
+      "estimated_grid_nodes": 200
+    }
+  },
+  "finite_candidate": {
+    "quarter": {
+      "supported_grid_nodes": 888,
+      "estimated_grid_nodes": 50
+    },
+    "full": {
+      "supported_grid_nodes": 3478,
+      "estimated_grid_nodes": 200
+    }
+  },
+  "notes": [
+    "The original-support plot hides all estimated field values.",
+    "The candidate plot shows recovered field within GDML steel.",
+    "Estimated nodes are sampled as black markers on heatmaps.",
+    "Only steel-grid points are displayed.",
+    "No FEM source-geometry boundary is independently validated here.",
+    "100 mm X spacing cannot resolve the 20 mm central gap.",
+    "This is visualization, not physical field certification."
+  ]
+}

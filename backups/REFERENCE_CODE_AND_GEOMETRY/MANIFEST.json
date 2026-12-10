@@ -1,0 +1,47 @@
+[
+  {
+    "reference": "v3_builder.py",
+    "original_path": "/Users/h988h767/CODES/TMS_BFIELD_DEC2026/scripts/build_unique_fem_recovery_40ka_v3.py",
+    "sha256": "28ea499e69bd2ff65e058d7e18955c7b8c382f53425295d1db621e3bd77945da"
+  },
+  {
+    "reference": "gdml_geometry_audit.py",
+    "original_path": "/Users/h988h767/CODES/TMS_BFIELD_DEC2026/scripts/audit_gdml_mapper_geometry_v2.py",
+    "sha256": "742cad27c64114ef6d83e28a623c4b5685cfc09def0a518f199c79baa56bfeb7"
+  },
+  {
+    "reference": "gdml_coverage_audit.py",
+    "original_path": "/Users/h988h767/CODES/TMS_BFIELD_DEC2026/scripts/audit_gdml_mapper_coverage_v4.py",
+    "sha256": "478e190377f795f53da9792bb1b1acae35d5cbf95de20191a3a73e192fc0c7c9"
+  },
+  {
+    "reference": "gdml_placements_audit.py",
+    "original_path": "/Users/h988h767/CODES/TMS_BFIELD_DEC2026/scripts/audit_gdml_mapper_placements_v3.py",
+    "sha256": "33e34901e5d1d97577b1ad759f32261c5f13058a47897e6053c03a20f1f48f7f"
+  },
+  {
+    "reference": "mapper_export_reference.py",
+    "original_path": "/Users/h988h767/CODES/TMS_BFIELD_DEC2026/scripts/export_40ka_mapper_txt.py",
+    "sha256": "2f844315bbac38b8c2cf201836b549cb8708f9cf1d52d781017b3ea0f5e3fc26"
+  },
+  {
+    "reference": "realigned_geometry.gdml",
+    "original_path": "/Users/h988h767/CODES/NEW_MAPPER_WITH__NEW_GEOMETRY/GDML_FIELD_BLOCK_REALIGNMENT/nd_hall_80layers_GDML_REALIGNED_DIAGNOSTIC.gdml",
+    "sha256": "11735fd87c38b074d1fa24057096eead2eaf4f23139590430c92d12372a2e391"
+  },
+  {
+    "reference": "EDepSimArbMagField.cc",
+    "original_path": "/Users/h988h767/CODES/NEW_MAPPER_WITH__NEW_GEOMETRY/GDML_FIELD_BLOCK_REALIGNMENT/edep_sim_source_reference/src/EDepSimArbMagField.cc",
+    "sha256": "53c920a82c3736da3f3df86c0ef638c3e1edea8488fa4c8b67f1a61f72069b0b"
+  },
+  {
+    "reference": "EDepSimInterpolator.cc",
+    "original_path": "/Users/h988h767/CODES/NEW_MAPPER_WITH__NEW_GEOMETRY/GDML_FIELD_BLOCK_REALIGNMENT/edep_sim_source_reference/src/EDepSimInterpolator.cc",
+    "sha256": "37135dbf6265e9b73954525c1a30c8297971e61b713cc6f0dc7943dc17158cf8"
+  },
+  {
+    "reference": "EDepSimUserDetectorConstruction.cc",
+    "original_path": "/Users/h988h767/CODES/NEW_MAPPER_WITH__NEW_GEOMETRY/GDML_FIELD_BLOCK_REALIGNMENT/edep_sim_source_reference/src/EDepSimUserDetectorConstruction.cc",
+    "sha256": "5940705761ad8ec9d7b2af973f4d246779a99624a3ed08eeb338297ebcc361cb"
+  }
+]

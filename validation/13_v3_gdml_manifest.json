@@ -1,0 +1,12 @@
+{
+  "status": "GDML PREPARED; NOT YET SIMULATED",
+  "source_gdml": "TMS_MAPPER_DEC09_UPDATED/output/nd_hall_80layers_40kA_FINITE_V1_volTMS.gdml",
+  "output_gdml": "TMS_MAPPER_DEC09_UPDATED/output/nd_hall_80layers_40kA_FINITE_V3_volTMS.gdml",
+  "local_mapper": "TMS_MAPPER_DEC09_UPDATED/output/40kA_FINITE_FIELD_CANDIDATE_V3_CENTRAL_SYMMETRY/Mapper_40kA_100_100_5_FINITE_V3.txt",
+  "planned_pnfs_mapper": "/pnfs/dune/persistent/users/sushils/TMS_BFIELD_DEC2026/TMS_MAPPER_DEC09_UPDATED/Mapper_40kA_100_100_5_FINITE_V3.txt",
+  "field_attachment_volume": "volTMS",
+  "arb_bfield_attachment_count": 1,
+  "geometry_modified": false,
+  "source_sha256": "1cf7b3363f574fd460217c0c1ff2bb2ac623470f81490c363f0c0b4c31f682d1",
+  "output_sha256": "fb29dd265278c5e9511b0dc7c408efd9bf8b939ba80baa7f85621fe99bb67d3d"
+}

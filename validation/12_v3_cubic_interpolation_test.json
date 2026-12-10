@@ -1,0 +1,78 @@
+{
+  "status": "CUBIC NUMERICAL SPOT CHECK; NOT PHYSICS CERTIFIED",
+  "map": "/Users/h988h767/CODES/TMS_BFIELD_DEC2026/TMS_MAPPER_DEC09_UPDATED/output/40kA_FINITE_FIELD_CANDIDATE_V3_CENTRAL_SYMMETRY",
+  "results": {
+    "original_V3_nodes": {
+      "samples": 1000,
+      "nonfinite": 0,
+      "max_B_T": 2.1921054999671403,
+      "mean_B_T": 1.2926326872674012,
+      "max_node_reproduction_error_T": 0.0
+    },
+    "recovered_steel_nodes": {
+      "samples": 1000,
+      "nonfinite": 0,
+      "max_B_T": 2.217970289239094,
+      "mean_B_T": 1.3221911286015138,
+      "max_node_reproduction_error_T": 0.0
+    },
+    "longitudinal_gap_nodes": {
+      "samples": 1000,
+      "nonfinite": 0,
+      "max_B_T": 2.1602883103873527,
+      "mean_B_T": 1.329114665967703,
+      "max_node_reproduction_error_T": 0.0
+    },
+    "central_gap_nodes": {
+      "samples": 1000,
+      "nonfinite": 0,
+      "max_B_T": 1.5389127415396526,
+      "mean_B_T": 1.1035841119699297,
+      "max_node_reproduction_error_T": 0.0
+    },
+    "assumed_zero_nodes": {
+      "samples": 1000,
+      "nonfinite": 0,
+      "max_B_T": 0.0,
+      "mean_B_T": 0.0,
+      "max_node_reproduction_error_T": 0.0
+    },
+    "between_nodes_near_original_steel": {
+      "samples": 1500,
+      "nonfinite": 0,
+      "min_B_T": 0.01767102901280061,
+      "median_B_T": 1.2736317217656539,
+      "max_B_T": 2.338212707066503,
+      "above_3T": 0
+    },
+    "between_nodes_near_recovered_steel": {
+      "samples": 1500,
+      "nonfinite": 0,
+      "min_B_T": 0.05387301380196136,
+      "median_B_T": 1.0056111146262947,
+      "max_B_T": 2.3845416821279235,
+      "above_3T": 0
+    },
+    "between_nodes_near_longitudinal_gaps": {
+      "samples": 1500,
+      "nonfinite": 0,
+      "min_B_T": 0.019167618811166704,
+      "median_B_T": 1.3090097077739882,
+      "max_B_T": 2.319473870224555,
+      "above_3T": 0
+    },
+    "between_nodes_near_central_gap": {
+      "samples": 1500,
+      "nonfinite": 0,
+      "min_B_T": 0.1463193440849768,
+      "median_B_T": 1.210320101456515,
+      "max_B_T": 1.618289607318876,
+      "above_3T": 0
+    }
+  },
+  "limitations": [
+    "Samples are not a full continuous-volume scan.",
+    "Assumed-zero regions are not physically validated.",
+    "Compiled Edep-sim behavior still needs testing."
+  ]
+}

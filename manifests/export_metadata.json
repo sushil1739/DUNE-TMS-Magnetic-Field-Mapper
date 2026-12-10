@@ -1,0 +1,19 @@
+{
+  "status": "ASCII EXPORTED \u2014 NOT EDEP-SIM OR PHYSICS CERTIFIED",
+  "file": "/Users/h988h767/CODES/TMS_BFIELD_DEC2026/TMS_MAPPER_DEC09_UPDATED/output/40kA_FINITE_FIELD_CANDIDATE_V3_CENTRAL_SYMMETRY/Mapper_40kA_100_100_5_FINITE_V3.txt",
+  "rows": 5713785,
+  "grid_shape_xyz": [
+    77,
+    51,
+    1455
+  ],
+  "grid_spacing_mm": [
+    100.0,
+    100.0,
+    5.0
+  ],
+  "ordering": "X outermost, Y middle, Z fastest",
+  "sha256": "0983aaefc53461eb56cd1ea4c0f0dce361718f3ed62981bc65306362319288b3",
+  "bytes": 367818448,
+  "source_arrays_modified": false
+}

@@ -1,0 +1,11 @@
+{
+  "status": "CONSERVATIVE CUBIC SUPPORT AUDIT",
+  "steel_grid_points": 2302436,
+  "undefined_inside_steel": 133244,
+  "support_grid_points": 3840606,
+  "undefined_outside_steel_inside_support": 1466674,
+  "total_undefined_inside_support": 1599918,
+  "undefined_outside_support": 1873179,
+  "field_modified": false,
+  "caveat": "Five-node dilation is conservative; actual cubic kernel uses four nodes per axis and queries continuous particle positions."
+}

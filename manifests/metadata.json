@@ -1,0 +1,23 @@
+{
+  "status": "CENTRAL SYMMETRY EXPERIMENT \u2014 NOT PHYSICS VALIDATED",
+  "source": "/Users/h988h767/CODES/TMS_BFIELD_DEC2026/TMS_MAPPER_DEC09_UPDATED/output/40kA_FINITE_FIELD_CANDIDATE_V2",
+  "method": "Bx odd, By/Bz even across X=0",
+  "eligible_original_FEM_pairs": 24480,
+  "accepted_central_gap_points": 24480,
+  "rejected_pairs": 0,
+  "tolerances_T": {
+    "Bx_odd": 0.05,
+    "By_even": 0.1,
+    "Bz_even": 0.05
+  },
+  "provenance_code_4": "symmetry-constrained central-gap estimate",
+  "original_V3_preserved": true,
+  "V2_preserved": true,
+  "limitations": [
+    "Center values are estimated, not FEM measurements.",
+    "Unaccepted central nodes remain unchanged from V2.",
+    "Inter-plate central-gap nodes are not corrected by this step.",
+    "A 100 mm grid cannot resolve a 20 mm gap.",
+    "No Edep-sim or physics validation performed."
+  ]
+}
