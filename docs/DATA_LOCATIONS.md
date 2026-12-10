@@ -31,12 +31,17 @@ coordinates and metadata.
 
 `/pnfs/dune/persistent/users/sushils/TMS_BFIELD_DEC2026/TMS_MAPPER_DEC09_UPDATED/Mapper_40kA_100_100_5_FINITE_V3.txt`
 
-This is the path referenced by the staged GDML. Confirm that the
-file exists and matches the recorded checksum before using it.
+Verified on Fermilab `dunegpvm06` on December 10, 2026:
 
-An independently tested PNFS copy was also used in the
-`TMS_V3_FIELD_LOADING_TEST` simulation campaign. Its path and
-checksum must be reconciled with the staged GDML before handoff.
+- The GDML exists on PNFS.
+- It contains exactly one `ArbBField` reference.
+- The referenced field file exists.
+- File size: `367818448` bytes.
+- SHA-256: `0983aaefc53461eb56cd1ea4c0f0dce361718f3ed62981bc65306362319288b3`.
+- The checksum matches the validated local 40 kA V3 export.
+
+This verifies the published GDML reference and file identity.
+It does not independently establish physical field accuracy.
 
 ## File-integrity manifest
 
