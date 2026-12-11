@@ -7,6 +7,7 @@
 
 Engineering candidate only; not physics validated.
 """
+import os
 from pathlib import Path
 from collections import defaultdict
 import importlib.util
@@ -16,7 +17,7 @@ import hashlib
 import numpy as np
 from scipy.ndimage import distance_transform_edt
 
-ROOT = Path.home() / "CODES/TMS_BFIELD_DEC2026"
+ROOT = Path(os.environ.get("TMS_BFIELD_DATA_ROOT", str(Path.home() / "CODES/TMS_BFIELD_DEC2026"))).expanduser().resolve()
 PROJECT = ROOT / "TMS_MAPPER_DEC09_UPDATED"
 REF = PROJECT / "backups/REFERENCE_CODE_AND_GEOMETRY"
 MASKS = PROJECT / "validation/02_geometry_masks.npz"

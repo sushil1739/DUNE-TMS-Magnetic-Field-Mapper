@@ -5,11 +5,12 @@ Only replaces the ArbBField auxvalue of volTMS.
 This preserves the reference's field-attachment pattern;
 it does not establish correct field propagation into steel.
 """
+import os
 from pathlib import Path
 import xml.etree.ElementTree as ET
 import hashlib
 
-DATA = Path.home() / "CODES/TMS_BFIELD_DEC2026"
+DATA = Path(os.environ.get("TMS_BFIELD_DATA_ROOT", str(Path.home() / "CODES/TMS_BFIELD_DEC2026"))).expanduser().resolve()
 ROOT = DATA / "TMS_MAPPER_DEC09_UPDATED"
 SOURCE = (
     ROOT / "backups/REFERENCE_CODE_AND_GEOMETRY/"

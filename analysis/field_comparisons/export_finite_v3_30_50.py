@@ -5,15 +5,14 @@ Grid ordering: X slowest, Y next, Z fastest.
 Data columns: X Y Z Bx By Bz |B|.
 No interpolation, field modification, or physics certification.
 """
+import os
 from pathlib import Path
 import hashlib
 import json
 
 import numpy as np
 
-PROJECT = Path.home() / (
-    "CODES/TMS_BFIELD_DEC2026/TMS_MAPPER_DEC09_UPDATED"
-)
+PROJECT = Path(os.environ.get("TMS_BFIELD_DATA_ROOT", str(Path.home() / "CODES/TMS_BFIELD_DEC2026"))).expanduser().resolve() / "TMS_MAPPER_DEC09_UPDATED"
 OUTPUT = PROJECT / "output"
 REFERENCE = OUTPUT / (
     "40kA_FINITE_FIELD_CANDIDATE_V3_CENTRAL_SYMMETRY/"

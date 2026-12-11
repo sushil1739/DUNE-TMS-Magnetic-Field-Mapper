@@ -4,12 +4,13 @@
 Preserves field vectors and NaN support. No interpolation or finite-field
 corrections. Engineering candidates, not Edep-sim certified.
 """
+import os
 from pathlib import Path
 import importlib.util
 import json
 import numpy as np
 
-ROOT = Path.home() / "CODES/TMS_BFIELD_DEC2026"
+ROOT = Path(os.environ.get("TMS_BFIELD_DATA_ROOT", str(Path.home() / "CODES/TMS_BFIELD_DEC2026"))).expanduser().resolve()
 PROJECT = ROOT / "TMS_MAPPER_DEC09_UPDATED"
 TARGET = PROJECT / "output/40kA_FINITE_FIELD_CANDIDATE_V3_CENTRAL_SYMMETRY"
 GDML = PROJECT / "backups/REFERENCE_CODE_AND_GEOMETRY/realigned_geometry.gdml"

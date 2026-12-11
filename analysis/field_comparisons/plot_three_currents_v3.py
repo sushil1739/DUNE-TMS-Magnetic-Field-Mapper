@@ -5,6 +5,7 @@ Plate value: arithmetic mean of |B| over grid nodes inside GDML steel.
 Regional value: steel-thickness-weighted mean of the plate values.
 Not FE-volume quadrature or independent physics validation.
 """
+import os
 from pathlib import Path
 import csv
 import json
@@ -15,9 +16,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 ROOT = Path(__file__).resolve().parents[2]
-PROJECT = Path.home() / (
-    "CODES/TMS_BFIELD_DEC2026/TMS_MAPPER_DEC09_UPDATED"
-)
+PROJECT = Path(os.environ.get("TMS_BFIELD_DATA_ROOT", str(Path.home() / "CODES/TMS_BFIELD_DEC2026"))).expanduser().resolve() / "TMS_MAPPER_DEC09_UPDATED"
 OUT = ROOT / "plots/field_comparisons/30_40_50kA_V3"
 
 if OUT.exists():

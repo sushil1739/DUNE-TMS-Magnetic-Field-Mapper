@@ -6,13 +6,14 @@ V3: conditional Bx-odd, By/Bz-even symmetry at X=0.
 Original FEM-supported vectors and all earlier stages are preserved.
 Engineering experiments, NOT physics validated.
 """
+import os
 from pathlib import Path
 import hashlib
 import json
 
 import numpy as np
 
-ROOT = Path.home() / "CODES/TMS_BFIELD_DEC2026"
+ROOT = Path(os.environ.get("TMS_BFIELD_DATA_ROOT", str(Path.home() / "CODES/TMS_BFIELD_DEC2026"))).expanduser().resolve()
 PROJECT = ROOT / "TMS_MAPPER_DEC09_UPDATED"
 OUT = PROJECT / "output"
 MASKS = PROJECT / "validation/02_geometry_masks.npz"
