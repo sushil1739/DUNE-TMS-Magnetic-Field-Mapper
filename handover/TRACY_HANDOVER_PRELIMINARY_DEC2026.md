@@ -1,6 +1,6 @@
 # Tracy handover — DUNE TMS finite-V3 field-mapper validation (preliminary)
 
-**State:** preliminary engineering validation; *not* a certified physical field model. Created 2026-12-11 CST. Source and numerical outputs reside on FNAL; GitHub records are documentation until source patches, manifests and datasets are transferred.
+**State (updated 2026-12-12):** preliminary engineering validation; *not* a certified physical field model. The shared-cache patch is archived in draft PR #3; the diagnostic patch, final GDMLs, three-current results and SHA256/build manifest are now archived in this handover PR. Raw large maps and simulation outputs remain on FNAL. See `handover/FINAL_ARTIFACT_SHA256_AND_BUILD_MANIFEST_DEC2026.md` for current artifact identity and paths.
 
 ## Field map and geometry deliverables
 
@@ -16,7 +16,7 @@ The six volumes: `thinvolTMS`, `thinvol2TMS`, `thickvolTMS`, `thickvol2TMS`, `do
 ## EDep-sim modifications
 
 - Shared immutable field-grid cache in isolated FNAL worktree `/exp/dune/app/users/sushils/edep-sim-shared-bfield-cache`, commit `6f7b435`; source patch already on GitHub in [draft PR #3](https://github.com/sushil1739/DUNE-TMS-Magnetic-Field-Mapper/pull/3). Original base commit `0a6975949368dc50c4802f1511f4bbd52d5b7cf9`. Stored FNAL patch SHA256 `98f5cd4545463cba7522b8a7c228d6f8202eabdb730a75ff0737f958f7d7fd33`.
-- Muon step-level diagnostic in isolated FNAL worktree `/exp/dune/app/users/sushils/edep-sim-field-diagnostic`, **local commit `97eab7f`**; *source patch has not been uploaded to GitHub*. Build `build-field-diagnostic/app/edep-sim`.
+- Muon step-level diagnostic in isolated FNAL worktree `/exp/dune/app/users/sushils/edep-sim-field-diagnostic`, **local commit `97eab7f`**; source patch **is archived in this PR** at `edep_sim_patch/muon_field_diagnostic/EDEPSIM_MUON_FIELD_DIAGNOSTIC_97eab7f.patch`. Build `build-field-diagnostic/app/edep-sim`.
 - For a valid event macro `/run/initialize` must execute before `/run/beamOn 1`. Initial run lacking initialization generated only a CSV header; subsequent runs completed correctly.
 - Shared cache run completed 20 primary-muon events with one grid read and 319 grid reuses (~392 MiB resident memory as reported); original uncached run was interrupted at higher memory. These are not controlled equal-work performance measurements.
 
@@ -45,12 +45,12 @@ Full evidence [draft PR #4](https://github.com/sushil1739/DUNE-TMS-Magnetic-Fiel
 
 ## Critical remaining work
 
-1. Export exact `97eab7f` C++ diagnostic patch from FNAL, verify diff against `6f7b435`, archive separately on GitHub (do not silently modify cache PR #3).
+1. **Archived:** exact `97eab7f` C++ diagnostic patch is included in this PR. Verify patch ancestry/compatibility with `6f7b435` before broader use; do not silently modify cache PR #3.
 2. Verify fields at **identical spatial points** in two GDMLs: steel interior, both transverse and longitudinal gaps, scintillator, near boundaries, outside TMS. Include corresponding FEM support, if present.
 3. Compare interpolated mapped B against trusted FEM/CSV/FLD samples in **consistent units and global coordinate frame**. Zero gap field is an assumption unless justified by FEM or geometry.
-4. Run 30 and 50 kA six-steel and same-build 40 kA control, with 0 T control. Track job status, event count, muon reach, x(z), `By`, field polarity, statistical uncertainties.
+4. **Partially completed:** one-event 30/40/50 kA six-steel diagnostic runs are documented in `validation/30_40_50kA_sixsteel_muon_step_results_DEC2026.md`. Zero-field control, ensemble statistics, and controlled matched-path interpretation remain open.
 5. Compare 30/40/50 kA **representative longitudinal B** consistently: estimate each plate's mean |B| (CSV path mean; FLD provisional element-volume estimate; mapper spatial volume estimate), then apply 400 mm sliding-window **steel-thickness-overlap** weighting; exclude air gaps. Never replace this with simple voxel average over empty space.
-6. Create actual SHA256 manifest and canonical script inventory. Never delete raw input or past working plots; archive unreviewed or duplicate scripts only after inventory.
+6. **SHA256 manifest completed:** see `handover/FINAL_ARTIFACT_SHA256_AND_BUILD_MANIFEST_DEC2026.md`. Canonical script inventory and environment reproducibility beyond recorded build metadata remain open. Never delete raw input or past working plots; archive unreviewed or duplicate scripts only after inventory.
 7. Tracy to confirm model intended outside steel, authoritative geometry, field polarity, and acceptable physics tolerances.
 
 ## Suggested handover conclusion
