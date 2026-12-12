@@ -1,0 +1,144 @@
+diff --git a/src/EDepSimArbMagField.cc b/src/EDepSimArbMagField.cc
+index 5fe7477..a4783c4 100644
+--- a/src/EDepSimArbMagField.cc
++++ b/src/EDepSimArbMagField.cc
+@@ -34,6 +34,8 @@
+ // -------------------------------------------------------------------
+ 
+ #include "EDepSimArbMagField.hh"
++#include <map>
++#include <mutex>
+ 
+ EDepSim::ArbMagField::ArbMagField()
+ {
+@@ -42,6 +44,21 @@ EDepSim::ArbMagField::ArbMagField()
+ bool EDepSim::ArbMagField::ReadFile(const std::string& fname)
+ {
+     m_filename = fname;
++
++    // Keep a single immutable grid for each exact filename.
++    static std::mutex cacheMutex;
++    static std::map<std::string, std::shared_ptr<const FieldGrid>> cache;
++
++    std::lock_guard<std::mutex> lock(cacheMutex);
++    auto cached = cache.find(fname);
++
++    if (cached != cache.end()) {
++        m_data = cached->second;
++        EDepSimLog("Reusing cached magnetic field: " << fname);
++        return true;
++    }
++
++    auto data = std::make_shared<FieldGrid>();
+     std::fstream fin(fname, std::fstream::in);
+ 
+     if(!fin.is_open())
+@@ -63,8 +80,8 @@ bool EDepSim::ArbMagField::ReadFile(const std::string& fname)
+             if(ss.str().front() == '#')
+                 continue;
+ 
+-            ss >> m_offset[0] >> m_offset[1] >> m_offset[2]
+-                >> m_delta[0] >> m_delta[1] >> m_delta[2];
++            ss >> data->offset[0] >> data->offset[1] >> data->offset[2]
++                >> data->delta[0] >> data->delta[1] >> data->delta[2];
+             break;
+         }
+ 
+@@ -83,9 +100,9 @@ bool EDepSim::ArbMagField::ReadFile(const std::string& fname)
+                 xcurr = x;
+                 xcount += 1;
+                 ycount = -1;
+-                m_field_x.emplace_back(std::vector<std::vector<double>>{});
+-                m_field_y.emplace_back(std::vector<std::vector<double>>{});
+-                m_field_z.emplace_back(std::vector<std::vector<double>>{});
++                data->field_x.emplace_back(std::vector<std::vector<double>>{});
++                data->field_y.emplace_back(std::vector<std::vector<double>>{});
++                data->field_z.emplace_back(std::vector<std::vector<double>>{});
+             }
+ 
+             if(std::abs(y - ycurr) > 0.0 || ycount < 0)
+@@ -93,14 +110,14 @@ bool EDepSim::ArbMagField::ReadFile(const std::string& fname)
+                 ycurr = y;
+                 ycount += 1;
+                 zcount = -1;
+-                m_field_x[xcount].emplace_back(std::vector<double>{});
+-                m_field_y[xcount].emplace_back(std::vector<double>{});
+-                m_field_z[xcount].emplace_back(std::vector<double>{});
++                data->field_x[xcount].emplace_back(std::vector<double>{});
++                data->field_y[xcount].emplace_back(std::vector<double>{});
++                data->field_z[xcount].emplace_back(std::vector<double>{});
+             }
+ 
+-            m_field_x[xcount][ycount].push_back(fx * tesla);
+-            m_field_y[xcount][ycount].push_back(fy * tesla);
+-            m_field_z[xcount][ycount].push_back(fz * tesla);
++            data->field_x[xcount][ycount].push_back(fx * tesla);
++            data->field_y[xcount][ycount].push_back(fy * tesla);
++            data->field_z[xcount][ycount].push_back(fz * tesla);
+ 
+             if(std::abs(z - zcurr) > 0.0 || zcount < 0)
+             {
+@@ -110,6 +127,9 @@ bool EDepSim::ArbMagField::ReadFile(const std::string& fname)
+         }
+     }
+ 
++    cache.emplace(fname, data);
++    m_data = data;
++    EDepSimLog("Cached magnetic field: " << fname);
+     return true;
+ }
+ 
+@@ -120,15 +140,15 @@ void EDepSim::ArbMagField::GetFieldValue(const G4double pos[4], G4double* field)
+     const double z = pos[2];
+ 
+     EDepSim::Cubic interp;
+-    field[0] = interp.interpolate(x, y, z, m_field_x, m_delta[0], m_delta[1], m_delta[2], m_offset[0], m_offset[1], m_offset[2]);
+-    field[1] = interp.interpolate(x, y, z, m_field_y, m_delta[0], m_delta[1], m_delta[2], m_offset[0], m_offset[1], m_offset[2]);
+-    field[2] = interp.interpolate(x, y, z, m_field_z, m_delta[0], m_delta[1], m_delta[2], m_offset[0], m_offset[1], m_offset[2]);
++    field[0] = interp.interpolate(x, y, z, m_data->field_x, m_data->delta[0], m_data->delta[1], m_data->delta[2], m_data->offset[0], m_data->offset[1], m_data->offset[2]);
++    field[1] = interp.interpolate(x, y, z, m_data->field_y, m_data->delta[0], m_data->delta[1], m_data->delta[2], m_data->offset[0], m_data->offset[1], m_data->offset[2]);
++    field[2] = interp.interpolate(x, y, z, m_data->field_z, m_data->delta[0], m_data->delta[1], m_data->delta[2], m_data->offset[0], m_data->offset[1], m_data->offset[2]);
+ }
+ 
+ void EDepSim::ArbMagField::PrintInfo() const
+ {
+     EDepSimLog("Printing values for magnetic field.");
+     EDepSimLog("m_filename : " << m_filename
+-              << "\nm_offset   : " << m_offset[0] << ", " << m_offset[1] << ", " << m_offset[2]
+-              << "\nm_delta    : " << m_delta[0] << ", " << m_delta[1] << ", " << m_delta[2]);
++              << "\nm_data->offset   : " << m_data->offset[0] << ", " << m_data->offset[1] << ", " << m_data->offset[2]
++              << "\nm_data->delta    : " << m_data->delta[0] << ", " << m_data->delta[1] << ", " << m_data->delta[2]);
+ }
+diff --git a/src/EDepSimArbMagField.hh b/src/EDepSimArbMagField.hh
+index 96d263d..0ace361 100644
+--- a/src/EDepSimArbMagField.hh
++++ b/src/EDepSimArbMagField.hh
+@@ -41,6 +41,7 @@
+ #define EDEPSIMARBMAGFIELD_H
+ 
+ #include <array>
++#include <memory>
+ #include <cmath>
+ #include <fstream>
+ #include <iostream>
+@@ -68,11 +69,15 @@ class EDepSim::ArbMagField : public G4MagneticField
+ 
+     private:
+         std::string m_filename;
+-        std::array<double, 3> m_offset;
+-        std::array<double, 3> m_delta;
+-        std::vector<std::vector<std::vector<double>>> m_field_x;
+-        std::vector<std::vector<std::vector<double>>> m_field_y;
+-        std::vector<std::vector<std::vector<double>>> m_field_z;
++        struct FieldGrid {
++            std::array<double, 3> offset;
++            std::array<double, 3> delta;
++            std::vector<std::vector<std::vector<double>>> field_x;
++            std::vector<std::vector<std::vector<double>>> field_y;
++            std::vector<std::vector<std::vector<double>>> field_z;
++        };
++
++        std::shared_ptr<const FieldGrid> m_data;
+ };
+ 
+ #endif
