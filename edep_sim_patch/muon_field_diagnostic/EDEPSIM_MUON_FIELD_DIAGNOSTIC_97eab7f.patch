@@ -1,0 +1,170 @@
+From 97eab7f121139caef3d80e9b1a81dfcccc896efb Mon Sep 17 00:00:00 2001
+From: sushil1739 <you@example.com>
+Date: Fri, 11 Dec 2026 20:26:35 -0600
+Subject: [PATCH] Add experimental muon-step magnetic-field diagnostic
+
+---
+ src/EDepSimCreateRunManager.cc    |   2 +
+ src/EDepSimMuonFieldDiagnostic.hh | 130 ++++++++++++++++++++++++++++++
+ 2 files changed, 132 insertions(+)
+ create mode 100644 src/EDepSimMuonFieldDiagnostic.hh
+
+diff --git a/src/EDepSimCreateRunManager.cc b/src/EDepSimCreateRunManager.cc
+index 7a69baf..5bde47e 100644
+--- a/src/EDepSimCreateRunManager.cc
++++ b/src/EDepSimCreateRunManager.cc
+@@ -4,6 +4,7 @@
+ #include "EDepSimUserEventAction.hh"
+ #include "EDepSimUserStackingAction.hh"
+ #include "EDepSimUserTrackingAction.hh"
++#include "EDepSimMuonFieldDiagnostic.hh"
+ #include "EDepSimDetectorMessenger.hh"
+ 
+ #include "EDepSimCreateRunManager.hh"
+@@ -31,6 +32,7 @@ G4RunManager* EDepSim::CreateRunManager(G4String physicsList) {
+     runManager->SetUserAction(new EDepSim::UserEventAction);
+     runManager->SetUserAction(new EDepSim::UserStackingAction);
+     runManager->SetUserAction(new EDepSim::UserTrackingAction);
++    runManager->SetUserAction(new EDepSim::MuonFieldDiagnostic);
+     
+     return runManager;
+ }
+diff --git a/src/EDepSimMuonFieldDiagnostic.hh b/src/EDepSimMuonFieldDiagnostic.hh
+new file mode 100644
+index 0000000..17c5f9c
+--- /dev/null
++++ b/src/EDepSimMuonFieldDiagnostic.hh
+@@ -0,0 +1,130 @@
++#pragma once
++#include <cmath>
++
++#include "G4UserSteppingAction.hh"
++#include "G4Step.hh"
++#include "G4StepPoint.hh"
++#include "G4Track.hh"
++#include "G4VPhysicalVolume.hh"
++#include "G4LogicalVolume.hh"
++#include "G4Material.hh"
++#include "G4FieldManager.hh"
++#include "G4Field.hh"
++#include "G4TransportationManager.hh"
++#include "G4RunManager.hh"
++#include "G4Event.hh"
++#include "G4SystemOfUnits.hh"
++
++#include <fstream>
++#include <cstdlib>
++#include <stdexcept>
++
++namespace EDepSim {
++
++class MuonFieldDiagnostic : public G4UserSteppingAction {
++public:
++    MuonFieldDiagnostic() {
++        const char* filename = std::getenv("EDEPSIM_MUON_FIELD_CSV");
++
++        if (!filename || !*filename) return;
++
++        output.open(filename, std::ios::out | std::ios::trunc);
++
++        if (!output) {
++            throw std::runtime_error("Cannot open muon-field diagnostic CSV");
++        }
++
++        output
++          << "event_id,track_id,step_number,"
++          << "x_mm,y_mm,z_mm,time_ns,"
++          << "physical_volume,logical_volume,material,"
++          << "field_manager_source,has_field,"
++          << "Bx_T,By_T,Bz_T,Bmag_T,"
++          << "step_length_mm,pre_step_status,post_step_status\n";
++    }
++
++    void UserSteppingAction(const G4Step* step) override {
++        if (!output.is_open()) return;
++
++        const G4Track* track = step->GetTrack();
++
++        // Primary negative muons only.
++        if (track->GetParentID() != 0) return;
++        if (track->GetDefinition()->GetPDGEncoding() != 13) return;
++
++        const G4StepPoint* pre = step->GetPreStepPoint();
++        const G4StepPoint* post = step->GetPostStepPoint();
++
++        const G4VPhysicalVolume* volume = pre->GetPhysicalVolume();
++        if (!volume) return;
++
++        const G4LogicalVolume* logical = volume->GetLogicalVolume();
++
++        const G4FieldManager* fm = logical->GetFieldManager();
++        const char* source = "volume";
++
++        if (!fm) {
++            fm = G4TransportationManager::GetTransportationManager()
++                     ->GetFieldManager();
++            source = "global_fallback";
++        }
++
++        double values[6] = {0,0,0,0,0,0};
++        bool hasField = false;
++
++        if (fm && fm->DoesFieldExist()) {
++            const G4Field* field = fm->GetDetectorField();
++
++            if (field) {
++                const auto& position = pre->GetPosition();
++
++                double point[4] = {
++                    position.x(),
++                    position.y(),
++                    position.z(),
++                    pre->GetGlobalTime()
++                };
++
++                field->GetFieldValue(point, values);
++                hasField = true;
++            }
++        }
++
++        const auto& p = pre->GetPosition();
++        const double bx = values[0] / tesla;
++        const double by = values[1] / tesla;
++        const double bz = values[2] / tesla;
++
++        const double magnitude = std::sqrt(
++            bx*bx + by*by + bz*bz
++        );
++
++        const G4Event* event =
++            G4RunManager::GetRunManager()->GetCurrentEvent();
++
++        output
++          << (event ? event->GetEventID() : -1) << ","
++          << track->GetTrackID() << ","
++          << track->GetCurrentStepNumber() << ","
++          << p.x()/mm << ","
++          << p.y()/mm << ","
++          << p.z()/mm << ","
++          << pre->GetGlobalTime()/ns << ","
++          << volume->GetName() << ","
++          << logical->GetName() << ","
++          << pre->GetMaterial()->GetName() << ","
++          << source << ","
++          << (hasField ? 1 : 0) << ","
++          << bx << "," << by << "," << bz << ","
++          << magnitude << ","
++          << step->GetStepLength()/mm << ","
++          << pre->GetStepStatus() << ","
++          << post->GetStepStatus()
++          << "\n";
++    }
++
++private:
++    std::ofstream output;
++};
++
++}
+-- 
+2.52.1
+
