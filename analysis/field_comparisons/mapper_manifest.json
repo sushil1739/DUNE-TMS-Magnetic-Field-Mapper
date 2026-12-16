@@ -1,0 +1,486 @@
+{
+  "name": "DUNE TMS magnetic-field mapper inventory",
+  "status": "ENGINEERING CANDIDATES \u2014 NOT PHYSICS VALIDATED",
+  "data_root_hint": "~/CODES/TMS_BFIELD_DEC2026",
+  "grid_spacing_mm": [
+    100,
+    100,
+    5
+  ],
+  "plate_counts": {
+    "thin_15mm": 34,
+    "thick_40mm": 22,
+    "double_80mm": 24
+  },
+  "build_order": [
+    "Original FEM FLD input",
+    "Source-coordinate element V1",
+    "GDML alignment",
+    "Finite V1 steel recovery",
+    "Finite V2 longitudinal gap recovery",
+    "Finite V3 central symmetry",
+    "ASCII export",
+    "GDML reference"
+  ],
+  "limitations": [
+    "Source-frame and GDML-aligned data are separate products",
+    "Finite V3 candidates are not independently physics validated",
+    "GDML field application to steel daughters not verified",
+    "Edep-sim reader compatibility not verified",
+    "Absolute Mac paths must be replaced for other environments",
+    "30/50 kA FEM coverage differs from 40 kA"
+  ],
+  "entries": [
+    {
+      "current_kA": 30,
+      "stage": "ELEMENT_V1_SOURCE_FRAME",
+      "coordinate_system": "Original source coordinates; no GDML translation",
+      "exists": true,
+      "files": [
+        {
+          "name": "B_xyz_T.npy",
+          "size_bytes": 17668064,
+          "sha256": "0ffc791b5043b959023195586ac3cfc738e3af1fddfafb77037c0bd309ff1985"
+        },
+        {
+          "name": "axes_mm.npz",
+          "size_bytes": 16034,
+          "sha256": "ac909536d7c08c7810c3107054125546a597a75460016a3c2399a48526031a6b"
+        },
+        {
+          "name": "hit_count.npy",
+          "size_bytes": 1472456,
+          "sha256": "983911756094d5cf6fd19ed4539918d5dfb5270afbe4404d69d348eda0924e56"
+        },
+        {
+          "name": "valid.npy",
+          "size_bytes": 1472456,
+          "sha256": "24007c62d78bbae37b373b5857e3428c56f9f11dc888b2e1775af83750b56bca"
+        }
+      ],
+      "note": "Original quarter-domain source-frame dataset",
+      "data_relative_path": "output/30kA/element_100mm_v1/mapper_100x100x5mm_v1/quarter_source"
+    },
+    {
+      "current_kA": 30,
+      "stage": "ELEMENT_V1_FULL_CANDIDATE",
+      "coordinate_system": "Original source-coordinate Z frame; reflected full transverse grid",
+      "exists": true,
+      "files": [
+        {
+          "name": "B_xyz_T.npy",
+          "size_bytes": 68424176,
+          "sha256": "e8127fe3ccf064bfebd4daa92727ee5e311cdeee085b5dcd2a491fb3c157082f"
+        },
+        {
+          "name": "axes_mm.npz",
+          "size_bytes": 16538,
+          "sha256": "9e27262000d470431de58c2f1d420903179ef4c5bbe3baf82894dd34552cbf0c"
+        },
+        {
+          "name": "valid.npy",
+          "size_bytes": 5702132,
+          "sha256": "05af3a51d35ef48b2e3ca7ac26d1b689aef66b920960fb196816caf2a91231ea"
+        }
+      ],
+      "note": "Not equivalent to finite V3; verify source-frame conventions",
+      "data_relative_path": "output/30kA/element_100mm_v1/mapper_100x100x5mm_v1/full_gdml_candidate"
+    },
+    {
+      "current_kA": 30,
+      "stage": "GDML_ALIGNED_ELEMENT_V1",
+      "coordinate_system": "GDML-aligned coordinates",
+      "exists": true,
+      "files": [
+        {
+          "name": "B_xyz_T.npy",
+          "size_bytes": 68565548,
+          "sha256": "85d8a765564e42fa46d29af8a1df7459fba32e03bd567f761e4d4cd53755cb1b"
+        },
+        {
+          "name": "axes_mm.npz",
+          "size_bytes": 16568,
+          "sha256": "94971d5305f969bd6453676ba196825125f15030618c399f5918bd5ca7d58ea8"
+        },
+        {
+          "name": "metadata.json",
+          "size_bytes": 1233,
+          "sha256": "2423e186772313dd1abf4d076bf76fa304abbfff826203c25b21a6822c1abfe6"
+        },
+        {
+          "name": "valid.npy",
+          "size_bytes": 5713913,
+          "sha256": "c23c450d35b5f06bf8a5296987c53f8edc7f2f986e54ebf42e13063e3f861d04"
+        }
+      ],
+      "note": "Element-V1 data translated using plate-dependent GDML offsets",
+      "data_relative_path": "TMS_MAPPER_DEC09_UPDATED/output/30kA_GDML_ALIGNED_ELEMENT_V1_CANDIDATE"
+    },
+    {
+      "current_kA": 30,
+      "stage": "FINITE_V1",
+      "coordinate_system": "GDML-aligned coordinates",
+      "exists": true,
+      "files": [
+        {
+          "name": "B_xyz_T.npy",
+          "size_bytes": 68565548,
+          "sha256": "647c09b3bc16946d76f1954689f9bef27a67f575f22f48e46e947f518a4a5a71"
+        },
+        {
+          "name": "axes_mm.npz",
+          "size_bytes": 4161,
+          "sha256": "72b3e4ff569e29ed389cb46ef1ba19d74e52a22ff5fa2502d43f0f3b48466d92"
+        },
+        {
+          "name": "metadata.json",
+          "size_bytes": 1320,
+          "sha256": "8341f5e5a639a00adecb16b4aca1ec5de8de466fd0a1dd5eaa65ad27af68a927"
+        },
+        {
+          "name": "provenance.npy",
+          "size_bytes": 5713913,
+          "sha256": "d602713a74e766be4129e8c482c5872bba67adfe1158720a9c01076aee069fb7"
+        }
+      ],
+      "note": "Engineering finite-field candidate",
+      "data_relative_path": "TMS_MAPPER_DEC09_UPDATED/output/30kA_FINITE_FIELD_CANDIDATE_V1"
+    },
+    {
+      "current_kA": 30,
+      "stage": "FINITE_V2",
+      "coordinate_system": "GDML-aligned coordinates",
+      "exists": true,
+      "files": [
+        {
+          "name": "B_xyz_T.npy",
+          "size_bytes": 68565548,
+          "sha256": "3bca939296ca4a8867dd79da2ecf0b1616744ea8b258e4a350ab46e88c0c09e7"
+        },
+        {
+          "name": "axes_mm.npz",
+          "size_bytes": 4161,
+          "sha256": "72b3e4ff569e29ed389cb46ef1ba19d74e52a22ff5fa2502d43f0f3b48466d92"
+        },
+        {
+          "name": "metadata.json",
+          "size_bytes": 11296,
+          "sha256": "edc87610eb70997f265bfda3939af6b760841a450e192f88abf89ce2e94e8b03"
+        },
+        {
+          "name": "provenance.npy",
+          "size_bytes": 5713913,
+          "sha256": "609a3017617c8658689022023bfad0405f2f6d4839759be380ebdcaec6750354"
+        }
+      ],
+      "note": "Engineering finite-field candidate",
+      "data_relative_path": "TMS_MAPPER_DEC09_UPDATED/output/30kA_FINITE_FIELD_CANDIDATE_V2"
+    },
+    {
+      "current_kA": 30,
+      "stage": "FINITE_V3",
+      "coordinate_system": "GDML-aligned coordinates",
+      "exists": true,
+      "files": [
+        {
+          "name": "B_xyz_T.npy",
+          "size_bytes": 68565548,
+          "sha256": "3ffa3e159498fecaea1b80a66936bc05066945d3a5f3e5922698127976b308b8"
+        },
+        {
+          "name": "Mapper_30kA_100_100_5_FINITE_V3.export.json",
+          "size_bytes": 1097,
+          "sha256": "50380b9a4c9021ec5f4d036da84592c06a69afc4424a6df8f345aaed90845816"
+        },
+        {
+          "name": "Mapper_30kA_100_100_5_FINITE_V3.txt",
+          "size_bytes": 370164204,
+          "sha256": "d81f53e81e9ce3aa332e7f41634048d27e880afc0796a3a1ed5d2c7deac8816a"
+        },
+        {
+          "name": "axes_mm.npz",
+          "size_bytes": 4161,
+          "sha256": "72b3e4ff569e29ed389cb46ef1ba19d74e52a22ff5fa2502d43f0f3b48466d92"
+        },
+        {
+          "name": "metadata.json",
+          "size_bytes": 1105,
+          "sha256": "1126caf037f27f398fdc7403d112ebb5f6e69d5a423b749d6f1a37f1d025866b"
+        },
+        {
+          "name": "provenance.npy",
+          "size_bytes": 5713913,
+          "sha256": "ceef5e5f0b20f752851357d1202c8d09ccce0ec32638dce0c845acdeb6635c6f"
+        }
+      ],
+      "note": "Central-symmetry candidate; not physics validated",
+      "data_relative_path": "TMS_MAPPER_DEC09_UPDATED/output/30kA_FINITE_FIELD_CANDIDATE_V3_CENTRAL_SYMMETRY"
+    },
+    {
+      "current_kA": 50,
+      "stage": "ELEMENT_V1_SOURCE_FRAME",
+      "coordinate_system": "Original source coordinates; no GDML translation",
+      "exists": true,
+      "files": [
+        {
+          "name": "B_xyz_T.npy",
+          "size_bytes": 17668064,
+          "sha256": "a36f2537c19b312e3091287f15ddc25a03ab12cff74144ae0f588103a17a3f9f"
+        },
+        {
+          "name": "axes_mm.npz",
+          "size_bytes": 16034,
+          "sha256": "ac909536d7c08c7810c3107054125546a597a75460016a3c2399a48526031a6b"
+        },
+        {
+          "name": "hit_count.npy",
+          "size_bytes": 1472456,
+          "sha256": "cf6dfb9ad985684a7b9b96ae7be2f8b99320055346ba56315464fc52aae7c473"
+        },
+        {
+          "name": "valid.npy",
+          "size_bytes": 1472456,
+          "sha256": "344042e3d9abe0e6c265577115e79859d3a56dd17d38d9ca8885ad05723e8160"
+        }
+      ],
+      "note": "Original quarter-domain source-frame dataset",
+      "data_relative_path": "output/50kA/element_100mm_v1/mapper_100x100x5mm_v1/quarter_source"
+    },
+    {
+      "current_kA": 50,
+      "stage": "ELEMENT_V1_FULL_CANDIDATE",
+      "coordinate_system": "Original source-coordinate Z frame; reflected full transverse grid",
+      "exists": true,
+      "files": [
+        {
+          "name": "B_xyz_T.npy",
+          "size_bytes": 68424176,
+          "sha256": "6d5b2bbbe87b6c8b084d5a7816070d2e55297cdb5e38737b9b6da18d8b52dad3"
+        },
+        {
+          "name": "axes_mm.npz",
+          "size_bytes": 16538,
+          "sha256": "9e27262000d470431de58c2f1d420903179ef4c5bbe3baf82894dd34552cbf0c"
+        },
+        {
+          "name": "valid.npy",
+          "size_bytes": 5702132,
+          "sha256": "f1497653706e58907cc754f36ab73aa06a0cdcf57be644af199c1c774ddcc45a"
+        }
+      ],
+      "note": "Not equivalent to finite V3; verify source-frame conventions",
+      "data_relative_path": "output/50kA/element_100mm_v1/mapper_100x100x5mm_v1/full_gdml_candidate"
+    },
+    {
+      "current_kA": 50,
+      "stage": "GDML_ALIGNED_ELEMENT_V1",
+      "coordinate_system": "GDML-aligned coordinates",
+      "exists": true,
+      "files": [
+        {
+          "name": "B_xyz_T.npy",
+          "size_bytes": 68565548,
+          "sha256": "fc4cae60bcf92726fb21c7c01d5ba973dce24eb6556be9f4c9c2cd3770002f2b"
+        },
+        {
+          "name": "axes_mm.npz",
+          "size_bytes": 16568,
+          "sha256": "94971d5305f969bd6453676ba196825125f15030618c399f5918bd5ca7d58ea8"
+        },
+        {
+          "name": "metadata.json",
+          "size_bytes": 1233,
+          "sha256": "c3a520719237ffbd1bea72da4eb1838e0b6ddc88bbc57f43f572b4ecc78f180f"
+        },
+        {
+          "name": "valid.npy",
+          "size_bytes": 5713913,
+          "sha256": "ddd280d202b133a47b6af09ae56d4136af9454fd5c720b02969b8954c4c798a2"
+        }
+      ],
+      "note": "Element-V1 data translated using plate-dependent GDML offsets",
+      "data_relative_path": "TMS_MAPPER_DEC09_UPDATED/output/50kA_GDML_ALIGNED_ELEMENT_V1_CANDIDATE"
+    },
+    {
+      "current_kA": 50,
+      "stage": "FINITE_V1",
+      "coordinate_system": "GDML-aligned coordinates",
+      "exists": true,
+      "files": [
+        {
+          "name": "B_xyz_T.npy",
+          "size_bytes": 68565548,
+          "sha256": "d436a63e5c543080a2862accdeae4343420a3ee8d6704c9c1fcddfe73f90fc71"
+        },
+        {
+          "name": "axes_mm.npz",
+          "size_bytes": 4161,
+          "sha256": "72b3e4ff569e29ed389cb46ef1ba19d74e52a22ff5fa2502d43f0f3b48466d92"
+        },
+        {
+          "name": "metadata.json",
+          "size_bytes": 1320,
+          "sha256": "c5c8ae501fac6cca314aa25c9bc083986bf25f73a2a8f39d85af990e8b7dc4c5"
+        },
+        {
+          "name": "provenance.npy",
+          "size_bytes": 5713913,
+          "sha256": "93ac95bf02b2fb7f02aa5268213c2dbcc0d10bcc3244740ea7eca36824e042e5"
+        }
+      ],
+      "note": "Engineering finite-field candidate",
+      "data_relative_path": "TMS_MAPPER_DEC09_UPDATED/output/50kA_FINITE_FIELD_CANDIDATE_V1"
+    },
+    {
+      "current_kA": 50,
+      "stage": "FINITE_V2",
+      "coordinate_system": "GDML-aligned coordinates",
+      "exists": true,
+      "files": [
+        {
+          "name": "B_xyz_T.npy",
+          "size_bytes": 68565548,
+          "sha256": "f1b2b354d8bdb1fc828d35853cdaf79b21b6d8a9e15dbbf33b4b2688aca4fb79"
+        },
+        {
+          "name": "axes_mm.npz",
+          "size_bytes": 4161,
+          "sha256": "72b3e4ff569e29ed389cb46ef1ba19d74e52a22ff5fa2502d43f0f3b48466d92"
+        },
+        {
+          "name": "metadata.json",
+          "size_bytes": 11296,
+          "sha256": "9847527beb42172d0e501ac2d58795c5ab30ef9d4c764c880290f26e36631d77"
+        },
+        {
+          "name": "provenance.npy",
+          "size_bytes": 5713913,
+          "sha256": "bf2e8e22611affc0cc97511a83a5fb6cfa7ffc0fecddaa8fd91a5308a7b26a4a"
+        }
+      ],
+      "note": "Engineering finite-field candidate",
+      "data_relative_path": "TMS_MAPPER_DEC09_UPDATED/output/50kA_FINITE_FIELD_CANDIDATE_V2"
+    },
+    {
+      "current_kA": 50,
+      "stage": "FINITE_V3",
+      "coordinate_system": "GDML-aligned coordinates",
+      "exists": true,
+      "files": [
+        {
+          "name": "B_xyz_T.npy",
+          "size_bytes": 68565548,
+          "sha256": "cd3575b4ee4ff33a6e1b1d2c43e2477d58032e91eb68d24636fdde6ad0d201da"
+        },
+        {
+          "name": "Mapper_50kA_100_100_5_FINITE_V3.export.json",
+          "size_bytes": 1097,
+          "sha256": "94f7ea17452066dbe1905e241ce858724ca4d4243ad540ad7f05d35069d84fc3"
+        },
+        {
+          "name": "Mapper_50kA_100_100_5_FINITE_V3.txt",
+          "size_bytes": 368454363,
+          "sha256": "277c558bef00c9f1e39caf0807a17e3ee25af19e5b8cf4ef662d100137e6160f"
+        },
+        {
+          "name": "axes_mm.npz",
+          "size_bytes": 4161,
+          "sha256": "72b3e4ff569e29ed389cb46ef1ba19d74e52a22ff5fa2502d43f0f3b48466d92"
+        },
+        {
+          "name": "metadata.json",
+          "size_bytes": 1105,
+          "sha256": "8bd0bdec633a5f7dcc8072eb6cac19d34211c16cfbcab4086025df84d122c78d"
+        },
+        {
+          "name": "provenance.npy",
+          "size_bytes": 5713913,
+          "sha256": "c3e6dcc5fae41f1d17041fb84226a4bf6458e17d92b3d17025fd120d7bbf6e23"
+        }
+      ],
+      "note": "Central-symmetry candidate; not physics validated",
+      "data_relative_path": "TMS_MAPPER_DEC09_UPDATED/output/50kA_FINITE_FIELD_CANDIDATE_V3_CENTRAL_SYMMETRY"
+    },
+    {
+      "current_kA": 40,
+      "stage": "FINITE_V3_REFERENCE",
+      "coordinate_system": "GDML-aligned coordinates",
+      "exists": true,
+      "files": [
+        {
+          "name": "B_xyz_T.npy",
+          "size_bytes": 68565548,
+          "sha256": "a1ca5bfb6bd0d1ed85180a45c1f9a49fee8f40b9e7988ab887e0666a0c88a34d"
+        },
+        {
+          "name": "Mapper_40kA_100_100_5_FINITE_V3.txt",
+          "size_bytes": 367818448,
+          "sha256": "0983aaefc53461eb56cd1ea4c0f0dce361718f3ed62981bc65306362319288b3"
+        },
+        {
+          "name": "axes_mm.npz",
+          "size_bytes": 4161,
+          "sha256": "72b3e4ff569e29ed389cb46ef1ba19d74e52a22ff5fa2502d43f0f3b48466d92"
+        },
+        {
+          "name": "export_metadata.json",
+          "size_bytes": 560,
+          "sha256": "be076a603ad71406f4c9fbff6fca294ddc4642e4d5e9e3ba1d4667a017996d2d"
+        },
+        {
+          "name": "metadata.json",
+          "size_bytes": 861,
+          "sha256": "e3638349b4418075f1569661fefe2e1b509422bbeba7eacb49af2e1c11abbcdc"
+        },
+        {
+          "name": "provenance.npy",
+          "size_bytes": 5713913,
+          "sha256": "3f7edf6f7c295dcf8e3cd3ca4315c03da10c28c81e9aeb2160b53842387d470d"
+        }
+      ],
+      "note": "Reference current; different FEM recovery history",
+      "data_relative_path": "TMS_MAPPER_DEC09_UPDATED/output/40kA_FINITE_FIELD_CANDIDATE_V3_CENTRAL_SYMMETRY"
+    },
+    {
+      "current_kA": 30,
+      "stage": "GDML_CANDIDATE",
+      "coordinate_system": "GDML geometry",
+      "exists": true,
+      "files": [
+        {
+          "name": "realigned_geometry_30kA_FINITE_V3_CANDIDATE.gdml",
+          "size_bytes": 377288,
+          "sha256": "c82235d47db222f63bdc8af25c15594ff6e4f2bb0b7bc73eba0475072e0a81b4"
+        },
+        {
+          "name": "realigned_geometry_50kA_FINITE_V3_CANDIDATE.gdml",
+          "size_bytes": 377288,
+          "sha256": "16e8ea52a9dab5b2d14dd5ea75e158ddf30b50aabff3ab9a3e7899eb1b882750"
+        }
+      ],
+      "note": "GDML variants currently reference an absolute Mac mapper path",
+      "data_relative_path": "TMS_MAPPER_DEC09_UPDATED/output/GDML_FINITE_V3_CANDIDATES"
+    },
+    {
+      "current_kA": 50,
+      "stage": "GDML_CANDIDATE",
+      "coordinate_system": "GDML geometry",
+      "exists": true,
+      "files": [
+        {
+          "name": "realigned_geometry_30kA_FINITE_V3_CANDIDATE.gdml",
+          "size_bytes": 377288,
+          "sha256": "c82235d47db222f63bdc8af25c15594ff6e4f2bb0b7bc73eba0475072e0a81b4"
+        },
+        {
+          "name": "realigned_geometry_50kA_FINITE_V3_CANDIDATE.gdml",
+          "size_bytes": 377288,
+          "sha256": "16e8ea52a9dab5b2d14dd5ea75e158ddf30b50aabff3ab9a3e7899eb1b882750"
+        }
+      ],
+      "note": "GDML variants currently reference an absolute Mac mapper path",
+      "data_relative_path": "TMS_MAPPER_DEC09_UPDATED/output/GDML_FINITE_V3_CANDIDATES"
+    }
+  ],
+  "note": "Data arrays and ASCII exports are retained outside Git. Absolute GDML mapper references must be adapted when moving to a different computer or FNAL."
+}

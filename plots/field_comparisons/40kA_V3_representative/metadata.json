@@ -1,0 +1,30 @@
+{
+  "current_kA": 40,
+  "map": "/Users/h988h767/CODES/TMS_BFIELD_DEC2026/TMS_MAPPER_DEC09_UPDATED/output/40kA_FINITE_FIELD_CANDIDATE_V3_CENTRAL_SYMMETRY",
+  "gdml": "/Users/h988h767/CODES/DUNE-TMS-Magnetic-Field-Mapper/gdml/nd_hall_80layers_40kA_FINITE_V3_volTMS.gdml",
+  "physical_layers": 80,
+  "window_mm": 400.0,
+  "method": "per-plate voxel mean |B|; steel-overlap weighted window",
+  "flat_selected_plates": 59,
+  "flat_windows_local_mm": {
+    "Thin": [
+      -3300.0,
+      -2300.0
+    ],
+    "Thick": [
+      -1800.0,
+      200.0
+    ],
+    "Double-thick": [
+      300.0,
+      3000.0
+    ]
+  },
+  "limitations": [
+    "Grid-cell mean approximates a steel-volume average.",
+    "100 mm transverse resolution limits edge precision.",
+    "Flat windows are historical selections, not automatic tail removal.",
+    "The selected V3 field includes estimated and recovered nodes.",
+    "This is not an independent FEM or physics validation."
+  ]
+}
