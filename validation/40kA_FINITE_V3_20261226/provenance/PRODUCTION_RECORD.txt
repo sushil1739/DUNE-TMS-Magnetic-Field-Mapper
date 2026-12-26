@@ -1,0 +1,46 @@
+Sat Dec 26 05:39:26 PM CST 2026
+40 kA Finite V3 — 500 mu- + 500 mu+
+Simulation executable: /exp/dune/app/users/sushils/edep-sim-shared-bfield-cache/build-shared-cache/app/edep-sim
+Reco executable: /nashome/s/sushils/tms_v3_validation/build_reco/app/ConvertToTMSTree
+Results: 499 mu- and 496 mu+ reconstructed
+SD correct: 496/499 mu-, 496/496 mu+
+
+Simulation macros:
+/random/setSeeds 24680 13579
+# Diagnostic muon through the TMS mapped magnetic field
+
+/gps/particle mu-
+/gps/energy 5000 MeV
+
+# Start upstream of the field-map Z range
+/gps/position 500 -2202.23 11000 mm
+
+# Travel downstream along +Z
+/gps/direction 0 0 1
+
+# One primary per event
+/generator/count/fixed/number 1
+/generator/count/set fixed
+/generator/add
+
+# Initialize Geant4 before event generation
+/run/initialize
+/random/setSeeds 24680 13579
+# Diagnostic muon through the TMS mapped magnetic field
+
+/gps/particle mu+
+/gps/energy 5000 MeV
+
+# Start upstream of the field-map Z range
+/gps/position 500 -2202.23 11000 mm
+
+# Travel downstream along +Z
+/gps/direction 0 0 1
+
+# One primary per event
+/generator/count/fixed/number 1
+/generator/count/set fixed
+/generator/add
+
+# Initialize Geant4 before event generation
+/run/initialize
