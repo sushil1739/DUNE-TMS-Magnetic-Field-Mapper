@@ -1,0 +1,215 @@
+{
+  "study": "40kA Finite V3, six steel logical volumes",
+  "generated": {
+    "mu_minus": 3000,
+    "mu_plus": 3000
+  },
+  "reconstructed": {
+    "mu_minus": 2996,
+    "mu_plus": 2989
+  },
+  "correct_sign": {
+    "mu_minus": 2990,
+    "mu_plus": 2984
+  },
+  "correct_sign_total": 5974,
+  "analyzed_tracks": 5985,
+  "note": "Fixed 5 GeV particle-gun study; not detector-wide efficiency.",
+  "macros": [
+    {
+      "batch": "batch_01",
+      "charge": "minus",
+      "seeds": [
+        31011,
+        41011
+      ],
+      "macro": {
+        "path": "/nashome/s/sushils/tms_v3_validation/LARGE_STATS_40kA_V3_10K/batch_01/muon_minus.mac",
+        "bytes": 415,
+        "sha256": "d872392f806accd53fafebebe81444368c08c046864cc5f4b2b9720b9728a9fa"
+      }
+    },
+    {
+      "batch": "batch_01",
+      "charge": "plus",
+      "seeds": [
+        31012,
+        41012
+      ],
+      "macro": {
+        "path": "/nashome/s/sushils/tms_v3_validation/LARGE_STATS_40kA_V3_10K/batch_01/muon_plus.mac",
+        "bytes": 415,
+        "sha256": "b917b8348a0a913d129a089b0641471814f762cb01e1409c86fc0f6cda1fcee8"
+      }
+    },
+    {
+      "batch": "batch_02",
+      "charge": "minus",
+      "seeds": [
+        31021,
+        41021
+      ],
+      "macro": {
+        "path": "/nashome/s/sushils/tms_v3_validation/LARGE_STATS_40kA_V3_10K/batch_02/muon_minus.mac",
+        "bytes": 415,
+        "sha256": "b0593e2e982b2fe3738f4646530edb5a5557276fb36d8ad869a30c3982281278"
+      }
+    },
+    {
+      "batch": "batch_02",
+      "charge": "plus",
+      "seeds": [
+        31022,
+        41022
+      ],
+      "macro": {
+        "path": "/nashome/s/sushils/tms_v3_validation/LARGE_STATS_40kA_V3_10K/batch_02/muon_plus.mac",
+        "bytes": 415,
+        "sha256": "33c9c8b9ca6a6855bbe081049b103ade97d25cba2a6b201ad6c97d3276a1592c"
+      }
+    },
+    {
+      "batch": "batch_03",
+      "charge": "minus",
+      "seeds": [
+        31031,
+        41031
+      ],
+      "macro": {
+        "path": "/nashome/s/sushils/tms_v3_validation/LARGE_STATS_40kA_V3_10K/batch_03/muon_minus.mac",
+        "bytes": 415,
+        "sha256": "f2fa25a4f66e8896b89665c1f87bae09e78462492aa555d2b98b86edefd14724"
+      }
+    },
+    {
+      "batch": "batch_03",
+      "charge": "plus",
+      "seeds": [
+        31032,
+        41032
+      ],
+      "macro": {
+        "path": "/nashome/s/sushils/tms_v3_validation/LARGE_STATS_40kA_V3_10K/batch_03/muon_plus.mac",
+        "bytes": 415,
+        "sha256": "06474e63255ff4d9b9cf9cb7a60ccb0d1f7f5849ca15458ec8f2ec328b6e689e"
+      }
+    }
+  ],
+  "files": [
+    {
+      "path": "/exp/dune/data/users/sushils/TMS_40kA_V3_PRODUCTION/edepsim/batch_01/muon_minus_1000.root",
+      "bytes": 40331939,
+      "sha256": "9d158b9d473d7b0816e7b7e9e950994dc9ddea83c6d81d97eeda7a496ca2127e"
+    },
+    {
+      "path": "/exp/dune/data/users/sushils/TMS_40kA_V3_PRODUCTION/reconstruction/batch_01/muon_minus/muon_minus_1000_TMS_Readout.root",
+      "bytes": 5937319,
+      "sha256": "fc2bd708e207e6356408dba889577dec314055ba5605c03e2b97e1cf36ebc003"
+    },
+    {
+      "path": "/exp/dune/data/users/sushils/TMS_40kA_V3_PRODUCTION/reconstruction/batch_01/muon_minus/muon_minus_1000_TMS_RecoCandidates_Hough_Cluster1.root",
+      "bytes": 25332322,
+      "sha256": "0c05b8b32cfebcbb73d6620a838dd7bc15ab4beda0a598e24fe9afa52ce9a74d"
+    },
+    {
+      "path": "/exp/dune/data/users/sushils/TMS_40kA_V3_PRODUCTION/edepsim/batch_01/muon_plus_1000.root",
+      "bytes": 38854839,
+      "sha256": "aa68f21e7f1fd5563ba5a6f3778a1c6856c1fbca8e242b71137822f56a3bb1fa"
+    },
+    {
+      "path": "/exp/dune/data/users/sushils/TMS_40kA_V3_PRODUCTION/reconstruction/batch_01/muon_plus/muon_plus_1000_TMS_Readout.root",
+      "bytes": 6022372,
+      "sha256": "87fc36e463ff409921bb367063d5fb31bd1e2ed0f49d98e581fc1fa385026271"
+    },
+    {
+      "path": "/exp/dune/data/users/sushils/TMS_40kA_V3_PRODUCTION/reconstruction/batch_01/muon_plus/muon_plus_1000_TMS_RecoCandidates_Hough_Cluster1.root",
+      "bytes": 25546248,
+      "sha256": "f0270a165d0baeb6fc8833a923b72f552327ca3e95aea104c7f17ae3f087269e"
+    },
+    {
+      "path": "/exp/dune/data/users/sushils/TMS_40kA_V3_PRODUCTION/edepsim/batch_02/muon_minus_1000.root",
+      "bytes": 40270502,
+      "sha256": "b4c25e1026c6c247f2c06ca1b365f30e5dd9e6a9711b3972689fa439defa3fdf"
+    },
+    {
+      "path": "/exp/dune/data/users/sushils/TMS_40kA_V3_PRODUCTION/reconstruction/batch_02/muon_minus/muon_minus_1000_TMS_Readout.root",
+      "bytes": 5923978,
+      "sha256": "44b4cdb711a072f97b4ce19fbd53d5c89c931b81a49a1c060f7eafddae404418"
+    },
+    {
+      "path": "/exp/dune/data/users/sushils/TMS_40kA_V3_PRODUCTION/reconstruction/batch_02/muon_minus/muon_minus_1000_TMS_RecoCandidates_Hough_Cluster1.root",
+      "bytes": 25402965,
+      "sha256": "e912d3ed47309646507fe85618f26db1f8d67918dfd1459860a8da9d3e7b7cb1"
+    },
+    {
+      "path": "/exp/dune/data/users/sushils/TMS_40kA_V3_PRODUCTION/edepsim/batch_02/muon_plus_1000.root",
+      "bytes": 38771724,
+      "sha256": "3cd10552116b746617db337fb0ce81c44c180a539861710d61f7ae5b48837b71"
+    },
+    {
+      "path": "/exp/dune/data/users/sushils/TMS_40kA_V3_PRODUCTION/reconstruction/batch_02/muon_plus/muon_plus_1000_TMS_Readout.root",
+      "bytes": 6001786,
+      "sha256": "adbc7b3506736134cd5863873e4d0441f6595faa5cdf2efdfcc592e56ed78783"
+    },
+    {
+      "path": "/exp/dune/data/users/sushils/TMS_40kA_V3_PRODUCTION/reconstruction/batch_02/muon_plus/muon_plus_1000_TMS_RecoCandidates_Hough_Cluster1.root",
+      "bytes": 25556554,
+      "sha256": "851909deb31a918c56b60eef811ac151660527bab23bf0df623175b6ff259179"
+    },
+    {
+      "path": "/exp/dune/data/users/sushils/TMS_40kA_V3_PRODUCTION/edepsim/batch_03/muon_minus_1000.root",
+      "bytes": 41293615,
+      "sha256": "089f355038bfb12fe09942e36b36b8b1390e4d41c37597832e7abf2af5e08dc9"
+    },
+    {
+      "path": "/exp/dune/data/users/sushils/TMS_40kA_V3_PRODUCTION/reconstruction/batch_03/muon_minus/muon_minus_1000_TMS_Readout.root",
+      "bytes": 5983015,
+      "sha256": "c77816de92541998b7658aa7e10949da94e295f0b333e66ddb1fd9243e14bf18"
+    },
+    {
+      "path": "/exp/dune/data/users/sushils/TMS_40kA_V3_PRODUCTION/reconstruction/batch_03/muon_minus/muon_minus_1000_TMS_RecoCandidates_Hough_Cluster1.root",
+      "bytes": 25502317,
+      "sha256": "df5e565cf377c4b82856a6ddd7d08632a6346034b78246d67e15983643510bf9"
+    },
+    {
+      "path": "/exp/dune/data/users/sushils/TMS_40kA_V3_PRODUCTION/edepsim/batch_03/muon_plus_1000.root",
+      "bytes": 39253045,
+      "sha256": "c9bfc5f884be88279d3fbaa4e9d80fdf25d73b91026e8131652d677923c718cf"
+    },
+    {
+      "path": "/exp/dune/data/users/sushils/TMS_40kA_V3_PRODUCTION/reconstruction/batch_03/muon_plus/muon_plus_1000_TMS_Readout.root",
+      "bytes": 6032394,
+      "sha256": "e6641579c4e3e5839cf674d8c89bc7890a550e86040ed75b934360b05d6b6a34"
+    },
+    {
+      "path": "/exp/dune/data/users/sushils/TMS_40kA_V3_PRODUCTION/reconstruction/batch_03/muon_plus/muon_plus_1000_TMS_RecoCandidates_Hough_Cluster1.root",
+      "bytes": 25673258,
+      "sha256": "6b395f40eba2200a8b6a98f8f9b2be2ec62768a73599c3fc8edb1e056fc3c592"
+    },
+    {
+      "path": "/exp/dune/data/users/sushils/TMS_40kA_V3_PRODUCTION/analysis/FINAL_reco_fieldaware_signed_distance_V2_6000.py",
+      "bytes": 18865,
+      "sha256": "9c94295a4bdccdb4c3e53145835b951687193ac90401b77c637401cedbb2ebfc"
+    },
+    {
+      "path": "/exp/dune/data/users/sushils/TMS_40kA_V3_PRODUCTION/analysis/signed_distance_6000.log",
+      "bytes": 2555,
+      "sha256": "36fad21dc51a59cc7536ec4e324b32636f73f492f923e64f502ebdfe4246598b"
+    },
+    {
+      "path": "/exp/dune/data/users/sushils/TMS_40kA_V3_PRODUCTION/analysis/reco_fieldaware_signed_distance_V2_6000.png",
+      "bytes": 17905,
+      "sha256": "2a7018522bd4c74ecb6fba65ae9cddaf7cff9a1f731653126dfd02c4c4e93e04"
+    },
+    {
+      "path": "/pnfs/dune/persistent/users/sushils/TMS_BFIELD_DEC2026/TMS_MAPPER_DEC09_UPDATED/Mapper_40kA_100_100_5_FINITE_V3.txt",
+      "bytes": 367818448,
+      "sha256": "0983aaefc53461eb56cd1ea4c0f0dce361718f3ed62981bc65306362319288b3"
+    },
+    {
+      "path": "/pnfs/dune/persistent/users/sushils/TMS_BFIELD_DEC2026/TMS_MAPPER_DEC09_UPDATED/nd_hall_80layers_40kA_FINITE_V3_6STEEL_ONLY.gdml",
+      "bytes": 378047,
+      "sha256": "b0da0a59c6199c33a85c6c04d883fcdf7ee6fb62dff10779a1f56fa0cae03a65"
+    }
+  ]
+}
